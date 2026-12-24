@@ -1,0 +1,50 @@
+{
+  "target": "go",
+  "target_version": "1.0",
+  "profile": "targets/go/profile.md",
+  "default_regen_mode": "patch",
+  "toolchain": {
+    "language": "go 1.24",
+    "verifier": "go vet + go test + conformance"
+  },
+  "verify": {
+    "prepare_cmd": ["go", "build", "-o", "calc", "./cmd/calc"],
+    "prepare_cwd": "targets/go/generated",
+    "native_checks": [
+      { "name": "go vet", "cmd": ["go", "vet", "./..."], "cwd": "targets/go/generated" },
+      { "name": "go test", "cmd": ["go", "test", "./..."], "cwd": "targets/go/generated" }
+    ],
+    "conformance_cmd": ["targets/go/generated/calc"],
+    "conformance_cases": "specs/conformance/cases.json"
+  },
+  "units": [
+    {
+      "id": "lexer",
+      "specs": ["specs/constitution.md", "specs/units/lexer.md"],
+      "depends_on": [],
+      "outputs": [
+        "targets/go/generated/internal/lexer/lexer.go",
+        "targets/go/generated/internal/lexer/lexer_test.go"
+      ]
+    },
+    {
+      "id": "parser",
+      "specs": ["specs/constitution.md", "specs/units/parser.md"],
+      "depends_on": ["lexer"],
+      "outputs": [
+        "targets/go/generated/internal/parser/parser.go",
+        "targets/go/generated/internal/parser/parser_test.go"
+      ]
+    },
+    {
+      "id": "eval",
+      "specs": ["specs/constitution.md", "specs/units/eval.md"],
+      "depends_on": ["parser"],
+      "outputs": [
+        "targets/go/generated/internal/eval/eval.go",
+        "targets/go/generated/internal/eval/eval_test.go",
+        "targets/go/generated/cmd/calc/main.go"
+      ]
+    }
+  ]
+}

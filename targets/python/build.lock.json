@@ -1,0 +1,49 @@
+{
+  "target": "python",
+  "units": {
+    "lexer": {
+      "input_hash": "eab2e597aaabf2ebd2a3dbd6412576e03898c9413758a8588271291363fd3ee9",
+      "input_components": {
+        "specs": "073223d4e50efd2b84a68cf4493ef47bc9fd0c75e595f7ab66cbbbaa090f1d26",
+        "dep_specs": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile": "99a2b904f46c7935b796ae203c616de2c089bcba9bfe9049deafadecb5b99e8b",
+        "plan": "fcde1e843633e580baf050c8ef47b91a5584ebe46bc7e7aeb23ef01e41910144"
+      },
+      "output_hash": "fbd34711813e37d92dc252e6513e4f4933726b159c6d2ca1419e2a499ad84949",
+      "regen_mode": "clean",
+      "executor": "antigravity/proto-v1",
+      "verified": true,
+      "verified_at": "2026-12-24T16:21:33.588762+00:00"
+    },
+    "parser": {
+      "input_hash": "45a6e149b5b6633cf1c3fc0ed7c2971b6527a8e2016f13a3a607c780896cd09b",
+      "input_components": {
+        "specs": "81e7c63f3795a44b5c6402b08a23d319cbc1bf996448ec1f30dc82b6510b043b",
+        "dep_specs": "073223d4e50efd2b84a68cf4493ef47bc9fd0c75e595f7ab66cbbbaa090f1d26",
+        "profile": "99a2b904f46c7935b796ae203c616de2c089bcba9bfe9049deafadecb5b99e8b",
+        "plan": "d89bdba53f0cab2820303da06f9f84c2f6766d7e03408316d130d073eee85cd9"
+      },
+      "output_hash": "91ea5d78dc45c01a2399ccb2767c136831fed3ffc3d8b2804c9d711a759a442c",
+      "regen_mode": "clean",
+      "executor": "antigravity/proto-v1",
+      "verified": true,
+      "verified_at": "2026-12-24T16:21:33.588762+00:00"
+    },
+    "eval": {
+      "input_hash": "bcfa0083b73b4ab8f549b0666a1ba25664423e88f3e085069477959524ed2191",
+      "input_components": {
+        "specs": "825d9e4613a86a71fae517f18eca063e2263eaa32b87c2fc0819b05ae12d092b",
+        "dep_specs": "81e7c63f3795a44b5c6402b08a23d319cbc1bf996448ec1f30dc82b6510b043b",
+        "profile": "99a2b904f46c7935b796ae203c616de2c089bcba9bfe9049deafadecb5b99e8b",
+        "plan": "d973956a34c1582f88b808c15af680c490077272a568b5f233fae766b915e292"
+      },
+      "output_hash": "cafd6afe15e64ff847b9ad6926edd1a10d3d9cef2618dca41f9f02abbc0be744",
+      "regen_mode": "clean",
+      "executor": "antigravity/proto-v1",
+      "verified": true,
+      "verified_at": "2026-12-24T16:21:33.588762+00:00"
+    }
+  },
+  "target_version": "1.0",
+  "updated_at": "2026-12-24T16:21:33.588721+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "target": "python",
+  "target_version": "1.0",
+  "profile": "targets/python/profile.md",
+  "default_regen_mode": "patch",
+  "toolchain": {
+    "language": "python 3.12",
+    "verifier": "compileall + unittest + conformance"
+  },
+  "verify": {
+    "native_checks": [
+      { "name": "py compileall", "cmd": ["python3", "-m", "compileall", "-q", "."], "cwd": "targets/python/generated" },
+      { "name": "unittest", "cmd": ["python3", "-m", "unittest", "discover", "-s", "tests"], "cwd": "targets/python/generated" }
+    ],
+    "conformance_cmd": ["python3", "targets/python/generated/calc.py"],
+    "conformance_cases": "specs/conformance/cases.json"
+  },
+  "units": [
+    {
+      "id": "lexer",
+      "specs": ["specs/constitution.md", "specs/units/lexer.md"],
+      "depends_on": [],
+      "outputs": [
+        "targets/python/generated/calc_pkg/lexer.py",
+        "targets/python/generated/tests/test_lexer.py"
+      ]
+    },
+    {
+      "id": "parser",
+      "specs": ["specs/constitution.md", "specs/units/parser.md"],
+      "depends_on": ["lexer"],
+      "outputs": [
+        "targets/python/generated/calc_pkg/parser.py",
+        "targets/python/generated/tests/test_parser.py"
+      ]
+    },
+    {
+      "id": "eval",
+      "specs": ["specs/constitution.md", "specs/units/eval.md"],
+      "depends_on": ["parser"],
+      "outputs": [
+        "targets/python/generated/calc_pkg/evaluator.py",
+        "targets/python/generated/tests/test_evaluator.py",
+        "targets/python/generated/calc.py"
+      ]
+    }
+  ]
+}

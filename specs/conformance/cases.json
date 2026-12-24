@@ -1,0 +1,19 @@
+[
+  { "id": "add-simple", "args": ["1 + 2"], "exit_code": 0, "stdout": "3" },
+  { "id": "precedence", "args": ["1 + 2 * 3"], "exit_code": 0, "stdout": "7" },
+  { "id": "parens", "args": ["(1 + 2) * 3"], "exit_code": 0, "stdout": "9" },
+  { "id": "left-assoc-sub", "args": ["10 - 3 - 2"], "exit_code": 0, "stdout": "5" },
+  { "id": "left-assoc-div", "args": ["20 / 4 / 2"], "exit_code": 0, "stdout": "2.5" },
+  { "id": "unary-minus", "args": ["-5 + 3"], "exit_code": 0, "stdout": "-2" },
+  { "id": "double-unary", "args": ["--5"], "exit_code": 0, "stdout": "5" },
+  { "id": "unary-after-op", "args": ["2 * -3"], "exit_code": 0, "stdout": "-6" },
+  { "id": "float-calc", "args": ["1.5 + 2.25"], "exit_code": 0, "stdout": "3.75" },
+  { "id": "float-to-int-format", "args": ["6 / 2"], "exit_code": 0, "stdout": "3" },
+  { "id": "neg-zero-format", "args": ["-0"], "exit_code": 0, "stdout": "0" },
+  { "id": "whitespace", "args": ["  ( 4 + 6 ) / 2  "], "exit_code": 0, "stdout": "5" },
+  { "id": "err-div-zero", "args": ["10 / (2 - 2)"], "exit_code": 1, "stderr_contains": "division by zero" },
+  { "id": "err-syntax-unclosed", "args": ["(1 + 2"], "exit_code": 1, "stderr_contains": "syntax error" },
+  { "id": "err-syntax-trailing", "args": ["1 2"], "exit_code": 1, "stderr_contains": "syntax error" },
+  { "id": "err-lexer-char", "args": ["1 + @"], "exit_code": 1, "stderr_contains": "unexpected character" },
+  { "id": "err-usage-missing", "args": [], "exit_code": 1, "stderr_contains": "usage error" }
+]

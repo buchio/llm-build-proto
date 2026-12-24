@@ -1,0 +1,3 @@
+targets/go/generated/calc
+__pycache__/
+*.pyc
