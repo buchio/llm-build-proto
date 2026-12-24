@@ -9,27 +9,33 @@ class EvalError(ValueError):
     pass
 
 
+def _check_finite_range(val: float) -> float:
+    if not math.isfinite(val) or abs(val) >= 1e15:
+        raise EvalError("overflow error")
+    return val
+
+
 def evaluate(expr: Expr) -> float:
     if isinstance(expr, NumberExpr):
-        return expr.value
+        return _check_finite_range(expr.value)
     if isinstance(expr, UnaryExpr):
         val = evaluate(expr.operand)
         if expr.op == "-":
-            return -val
+            return _check_finite_range(-val)
         raise EvalError(f"unknown unary operator {expr.op!r}")
     if isinstance(expr, BinaryExpr):
         left = evaluate(expr.left)
         right = evaluate(expr.right)
         if expr.op == "+":
-            return left + right
+            return _check_finite_range(left + right)
         if expr.op == "-":
-            return left - right
+            return _check_finite_range(left - right)
         if expr.op == "*":
-            return left * right
+            return _check_finite_range(left * right)
         if expr.op == "/":
             if right == 0.0:
                 raise EvalError("division by zero")
-            return left / right
+            return _check_finite_range(left / right)
         raise EvalError(f"unknown binary operator {expr.op!r}")
     raise EvalError(f"unsupported expression {expr!r}")
 

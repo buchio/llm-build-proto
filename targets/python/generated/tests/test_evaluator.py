@@ -21,6 +21,11 @@ class TestEvaluator(unittest.TestCase):
             evaluate(parse(tokenize("1 / 0")))
         self.assertIn("division by zero", str(ctx.exception))
 
+    def test_overflow(self) -> None:
+        with self.assertRaises(EvalError) as ctx:
+            evaluate(parse(tokenize("100000000 * 100000000")))
+        self.assertIn("overflow error", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

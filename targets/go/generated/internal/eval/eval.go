@@ -1,6 +1,7 @@
 package eval
 
 import (
+	"errors"
 	"fmt"
 	"math"
 	"strconv"
@@ -8,53 +9,71 @@ import (
 	"calc/internal/parser"
 )
 
-func Eval(node parser.Node) (float64, error) {
-	switch n := node.(type) {
+const overflowLimit = 1e15
+
+var (
+	errDivByZero = errors.New("division by zero")
+	errOverflow  = errors.New("overflow error")
+)
+
+func guardRange(v float64) (float64, error) {
+	if math.IsNaN(v) || math.IsInf(v, 0) || math.Abs(v) >= overflowLimit {
+		return 0, errOverflow
+	}
+	return v, nil
+}
+
+// Eval evaluates a parsed AST according to specs/units/eval.md.
+func Eval(root parser.Node) (float64, error) {
+	switch node := root.(type) {
 	case parser.NumberNode:
-		return n.Value, nil
+		return guardRange(node.Value)
 	case parser.UnaryNode:
-		v, err := Eval(n.Operand)
+		val, err := Eval(node.Operand)
 		if err != nil {
 			return 0, err
 		}
-		if n.Op == "-" {
-			return -v, nil
+		if node.Op != "-" {
+			return 0, fmt.Errorf("unsupported unary operator %q", node.Op)
 		}
-		return 0, fmt.Errorf("unknown unary operator %q", n.Op)
+		return guardRange(-val)
 	case parser.BinaryNode:
-		l, err := Eval(n.Left)
+		lhs, err := Eval(node.Left)
 		if err != nil {
 			return 0, err
 		}
-		r, err := Eval(n.Right)
+		rhs, err := Eval(node.Right)
 		if err != nil {
 			return 0, err
 		}
-		switch n.Op {
+		var out float64
+		switch node.Op {
 		case "+":
-			return l + r, nil
+			out = lhs + rhs
 		case "-":
-			return l - r, nil
+			out = lhs - rhs
 		case "*":
-			return l * r, nil
+			out = lhs * rhs
 		case "/":
-			if r == 0 {
-				return 0, fmt.Errorf("division by zero")
+			if rhs == 0 {
+				return 0, errDivByZero
 			}
-			return l / r, nil
+			out = lhs / rhs
 		default:
-			return 0, fmt.Errorf("unknown binary operator %q", n.Op)
+			return 0, fmt.Errorf("unsupported binary operator %q", node.Op)
 		}
+		return guardRange(out)
 	default:
-		return 0, fmt.Errorf("unsupported AST node %T", node)
+		return 0, fmt.Errorf("unexpected AST node %T", root)
 	}
 }
 
+// FormatResult formats finite float64 results per specs/units/eval.md.
 func FormatResult(v float64) string {
 	if v == 0 {
 		return "0"
 	}
-	if !math.IsNaN(v) && !math.IsInf(v, 0) && math.Trunc(v) == v && math.Abs(v) < 1e15 {
+	if math.Trunc(v) == v {
 		return strconv.FormatInt(int64(v), 10)
 	}
 	return strconv.FormatFloat(v, 'f', -1, 64)

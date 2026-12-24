@@ -30,20 +30,20 @@
       "verified_at": "2026-12-24T16:21:33.588762+00:00"
     },
     "eval": {
-      "input_hash": "bcfa0083b73b4ab8f549b0666a1ba25664423e88f3e085069477959524ed2191",
+      "input_hash": "e1716abcd56b09c6fbc83f55603c143132c75d9b600831e6b15bd5024bd5968c",
       "input_components": {
-        "specs": "825d9e4613a86a71fae517f18eca063e2263eaa32b87c2fc0819b05ae12d092b",
+        "specs": "a160faa768971aad4d6f18db043aa2814cd2d4e76b405ad25aa9cfd5ab5cd8eb",
         "dep_specs": "81e7c63f3795a44b5c6402b08a23d319cbc1bf996448ec1f30dc82b6510b043b",
         "profile": "99a2b904f46c7935b796ae203c616de2c089bcba9bfe9049deafadecb5b99e8b",
         "plan": "d973956a34c1582f88b808c15af680c490077272a568b5f233fae766b915e292"
       },
-      "output_hash": "cafd6afe15e64ff847b9ad6926edd1a10d3d9cef2618dca41f9f02abbc0be744",
-      "regen_mode": "clean",
+      "output_hash": "9791a0d74feac227d15d7c75fd7b13766d0519abe7ced57a110de80dedd67b7e",
+      "regen_mode": "patch",
       "executor": "antigravity/proto-v1",
       "verified": true,
-      "verified_at": "2026-12-24T16:21:33.588762+00:00"
+      "verified_at": "2026-12-24T16:22:35.607230+00:00"
     }
   },
   "target_version": "1.0",
-  "updated_at": "2026-12-24T16:21:33.588721+00:00"
+  "updated_at": "2026-12-24T16:22:35.607192+00:00"
 }

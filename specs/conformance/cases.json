@@ -15,5 +15,6 @@
   { "id": "err-syntax-unclosed", "args": ["(1 + 2"], "exit_code": 1, "stderr_contains": "syntax error" },
   { "id": "err-syntax-trailing", "args": ["1 2"], "exit_code": 1, "stderr_contains": "syntax error" },
   { "id": "err-lexer-char", "args": ["1 + @"], "exit_code": 1, "stderr_contains": "unexpected character" },
-  { "id": "err-usage-missing", "args": [], "exit_code": 1, "stderr_contains": "usage error" }
+  { "id": "err-usage-missing", "args": [], "exit_code": 1, "stderr_contains": "usage error" },
+  { "id": "err-overflow", "args": ["100000000 * 100000000"], "exit_code": 1, "stderr_contains": "overflow error" }
 ]
